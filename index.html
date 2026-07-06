@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS QA Tracking System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-left">
+                <div class="logo">
+                    <img src="logo-edguru-learning-portal-white-200x38.png" alt="Logo" style="width: 160px; height: auto;">
+                </div>
+            </div>
+            <div class="header-right">
+                
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="tabs-container">
+                <button class="tab-btn active" data-target="weekly">Weekly Tasks</button>
+                <button class="tab-btn" data-target="daily">Daily Audit Tasks</button>
+                <button class="tab-btn" data-target="client">Client Tasks</button>
+                <button class="tab-btn" data-target="history">History & Archives</button>
+                <button class="tab-btn" data-target="billing" style="color: var(--accent-emerald);">Billing & Earnings</button>
+            </div>
+
+            <div class="content-area">
+                <!-- WEEKLY TAB -->
+                <div id="weekly" class="tab-content active">
+                    <div class="section-header">
+                        <h2>Weekly Staging Pipeline Tasks</h2>
+                        <button class="btn btn-icon add-task-btn" data-pipeline="weekly" title="Add Custom Task">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            Add Task
+                        </button>
+                    </div>
+                    <div id="report-weekly">
+                        <div class="table-container">
+                            <table class="task-table" id="table-weekly">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 5%">Status</th>
+                                        <th style="width: 25%">Task Name</th>
+                                        <th style="width: 45%">Procedure</th>
+                                        <th style="width: 20%">Execution Time</th>
+                                        <th style="width: 5%">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-weekly">
+                                    <!-- Tasks injected here -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="pipeline-footer">
+                            <div class="total-time-group">
+                                <label>Total Time Taken:</label>
+                                <div class="time-inputs">
+                                    <input type="number" id="time-hours-weekly" class="table-input num-input" placeholder="0" min="0" oninput="updateTotalTime('weekly')"> <span class="time-label">Hrs</span>
+                                    <input type="number" id="time-mins-weekly" class="table-input num-input" placeholder="0" min="0" max="59" oninput="updateTotalTime('weekly')"> <span class="time-label">Mins</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-secondary" onclick="archivePipeline('weekly')">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+                                Submit & Archive Progress
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DAILY TAB -->
+                <div id="daily" class="tab-content">
+                    <div class="section-header">
+                        <h2>Daily Multilingual Audit Tasks</h2>
+                        <button class="btn btn-icon add-task-btn" data-pipeline="daily" title="Add Custom Task">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            Add Task
+                        </button>
+                    </div>
+                    <div id="report-daily">
+                        <div class="table-container">
+                            <table class="task-table" id="table-daily">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 5%">Status</th>
+                                        <th style="width: 25%">Task Name</th>
+                                        <th style="width: 45%">Procedure</th>
+                                        <th style="width: 20%">Execution Time</th>
+                                        <th style="width: 5%">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-daily">
+                                    <!-- Tasks injected here -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="pipeline-footer">
+                            <div class="total-time-group">
+                                <label>Total Time Taken:</label>
+                                <div class="time-inputs">
+                                    <input type="number" id="time-hours-daily" class="table-input num-input" placeholder="0" min="0" oninput="updateTotalTime('daily')"> <span class="time-label">Hrs</span>
+                                    <input type="number" id="time-mins-daily" class="table-input num-input" placeholder="0" min="0" max="59" oninput="updateTotalTime('daily')"> <span class="time-label">Mins</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-secondary" onclick="archivePipeline('daily')">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+                                Submit & Archive Progress
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CLIENT TASKS TAB -->
+                <div id="client" class="tab-content">
+                    <div class="section-header">
+                        <h2>Ad-hoc Client Tasks</h2>
+                        <button class="btn btn-icon add-task-btn" data-pipeline="client" title="Add Custom Task">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            Add Task
+                        </button>
+                    </div>
+                    <div id="report-client">
+                        <div class="table-container">
+                            <table class="task-table" id="table-client">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 5%">Status</th>
+                                        <th style="width: 25%">Task Name</th>
+                                        <th style="width: 45%">Procedure</th>
+                                        <th style="width: 20%">Time Spent & Date</th>
+                                        <th style="width: 5%">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-client">
+                                    <!-- Tasks injected here -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="pipeline-footer">
+                            <div class="total-time-group">
+                                <label>Total Auto-Calculated Time:</label>
+                                <div class="time-inputs" style="pointer-events: none; opacity: 0.8;">
+                                    <input type="number" id="time-hours-client" class="table-input num-input" placeholder="0" readonly> <span class="time-label">Hrs</span>
+                                    <input type="number" id="time-mins-client" class="table-input num-input" placeholder="0" readonly> <span class="time-label">Mins</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-secondary" onclick="archivePipeline('client')">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+                                Submit & Archive Progress
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HISTORY TAB -->
+                <div id="history" class="tab-content">
+                    <div class="section-header">
+                        <h2>Archived Reports</h2>
+                    </div>
+
+                    <div class="tabs-container" style="border-bottom: 1px solid var(--border-color); margin-bottom: 1.5rem; gap: 0.5rem; background: transparent; padding: 0;">
+                        <button class="tab-btn active" data-history-target="weekly" onclick="switchHistoryTab('weekly')" style="padding: 0.5rem 1rem; border-radius: 8px 8px 0 0;">Weekly History</button>
+                        <button class="tab-btn" data-history-target="daily" onclick="switchHistoryTab('daily')" style="padding: 0.5rem 1rem; border-radius: 8px 8px 0 0;">Daily History</button>
+                        <button class="tab-btn" data-history-target="client" onclick="switchHistoryTab('client')" style="padding: 0.5rem 1rem; border-radius: 8px 8px 0 0;">Client Tasks</button>
+                    </div>
+
+                    <div id="history-content-weekly" class="history-content active">
+                        <div class="bulk-actions" id="bulk-actions-weekly" style="display:none;">
+                            <label class="bulk-select-label"><input type="checkbox" class="select-all-cb" data-pipeline="weekly" onchange="toggleSelectAllInList('weekly', this.checked)"> Select All</label>
+                            <button class="btn btn-danger" onclick="deleteSelectedArchives('weekly')">Delete Selected</button>
+                        </div>
+                        <div id="history-list-weekly" class="history-list"></div>
+                    </div>
+                    
+                    <div id="history-content-daily" class="history-content" style="display: none;">
+                        <div class="bulk-actions" id="bulk-actions-daily" style="display:none;">
+                            <label class="bulk-select-label"><input type="checkbox" class="select-all-cb" data-pipeline="daily" onchange="toggleSelectAllInList('daily', this.checked)"> Select All</label>
+                            <button class="btn btn-danger" onclick="deleteSelectedArchives('daily')">Delete Selected</button>
+                        </div>
+                        <div id="history-list-daily" class="history-list"></div>
+                    </div>
+                    
+                    <div id="history-content-client" class="history-content" style="display: none;">
+                        <div class="bulk-actions" id="bulk-actions-client" style="display:none;">
+                            <label class="bulk-select-label"><input type="checkbox" class="select-all-cb" data-pipeline="client" onchange="toggleSelectAllInList('client', this.checked)"> Select All</label>
+                            <button class="btn btn-danger" onclick="deleteSelectedArchives('client')">Delete Selected</button>
+                        </div>
+                        <div id="history-list-client" class="history-list"></div>
+                    </div>
+                </div>
+
+                <!-- BILLING TAB -->
+                <div id="billing" class="tab-content">
+                    <div class="section-header">
+                        <h2>Earnings & Billing Dashboard</h2>
+                        <div class="billing-settings">
+                            <label for="hourlyRateInput">Hourly Rate (Rs):</label>
+                            <input type="number" id="hourlyRateInput" class="table-input num-input" style="width: 100px; padding: 0.25rem 0.5rem;" onblur="updateHourlyRate(this.value)">
+                        </div>
+                    </div>
+
+                    <div class="billing-cards">
+                        <div class="billing-card">
+                            <h3>Total Unpaid Time</h3>
+                            <div class="billing-value" id="billingUnpaidTime">0 hrs 0 mins</div>
+                            <p class="billing-sub">From all uncleared archived tasks.</p>
+                        </div>
+                        <div class="billing-card highlight">
+                            <h3>Total Pending Earnings</h3>
+                            <div class="billing-value text-emerald" id="billingEarnings">Rs. 0</div>
+                            <p class="billing-sub">Rate: <span id="billingRateDisplay">300</span> Rs/hr</p>
+                        </div>
+                    </div>
+
+                    <div class="billing-actions">
+                        <button class="btn btn-primary" style="background-color: var(--accent-emerald);" onclick="openPaymentSummary()">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            Mark All Below Tasks as Payment Cleared
+                        </button>
+                    </div>
+
+                    <h3 style="margin-top: 3rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">Pending Unpaid Archives</h3>
+                    <div id="unpaid-archives-list" class="history-list">
+                        <!-- Unpaid items injected here -->
+                    </div>
+
+                    <h3 style="margin-top: 3rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; color: var(--accent-emerald);">
+                        ✓ Cleared Payment Records
+                    </h3>
+                    <div id="cleared-payment-list" class="history-list">
+                        <!-- Cleared payment history injected here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Adding/Editing Tasks -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <h3 id="modalTitle">Add Custom Task</h3>
+            <form id="taskForm">
+                <input type="hidden" id="taskId">
+                <input type="hidden" id="taskPipeline">
+                <div class="form-group">
+                    <label for="taskName">Task Name</label>
+                    <input type="text" id="taskName" required placeholder="Enter task name...">
+                </div>
+                <div class="form-group">
+                    <label for="taskProcedure">Procedure</label>
+                    <textarea id="taskProcedure" rows="3" required placeholder="Describe the steps..."></textarea>
+                </div>
+                
+                <div id="clientTimeInputs" class="form-group" style="display: none;">
+                    <label>Time Spent on this task (Optional)</label>
+                    <div class="time-inputs">
+                        <input type="number" id="modal-time-hours" class="table-input num-input" placeholder="0" min="0"> <span class="time-label">Hrs</span>
+                        <input type="number" id="modal-time-mins" class="table-input num-input" placeholder="0" min="0" max="59"> <span class="time-label">Mins</span>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelModalBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveModalBtn">Save Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Viewing Archives -->
+    <div id="viewArchiveModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="archive-header">
+                <div>
+                    <h3 id="archiveTitle" style="margin-bottom: 0.25rem;">Archive Record</h3>
+                    <span id="archiveStatusBadge" class="status-badge">Unpaid</span>
+                </div>
+                <p id="archiveTime" class="archive-time-label">Total Time: </p>
+            </div>
+            <div class="table-container" style="max-height: 50vh; overflow-y: auto;">
+                <table class="task-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 5%">Status</th>
+                            <th style="width: 25%">Task Name</th>
+                            <th style="width: 50%">Procedure</th>
+                            <th style="width: 20%">Execution Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="archiveTbody">
+                        <!-- Archived tasks injected here -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeArchiveModal()">Close View</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Confirmation Modal -->
+    <div id="customConfirmModal" class="modal">
+        <div class="modal-content custom-alert">
+            <div class="alert-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+            <h3 id="confirmTitle">Confirm Action</h3>
+            <p id="confirmMessage">Are you sure you want to proceed?</p>
+            <div class="modal-actions alert-actions">
+                <button type="button" class="btn btn-secondary" id="confirmCancelBtn">Cancel</button>
+                <button type="button" class="btn btn-primary" id="confirmOkBtn">Yes, Proceed</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Input Prompt Modal -->
+    <div id="customPromptModal" class="modal">
+        <div class="modal-content custom-alert">
+            <h3 id="promptTitle">Input Required</h3>
+            <p id="promptMessage">Please enter a value:</p>
+            <div class="form-group" style="margin-bottom: 1.5rem; text-align: left;">
+                <input type="text" id="promptInput" class="table-input" style="background-color: var(--bg-absolute-dark); border: 1px solid var(--border-color);">
+            </div>
+            <div class="modal-actions alert-actions">
+                <button type="button" class="btn btn-secondary" id="promptCancelBtn">Cancel</button>
+                <button type="button" class="btn btn-primary" id="promptOkBtn">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Alert Modal -->
+    <div id="customAlertModal" class="modal">
+        <div class="modal-content custom-alert">
+            <div class="alert-icon success">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <h3 id="alertTitle">Success</h3>
+            <p id="alertMessage">Action completed successfully.</p>
+            <div class="modal-actions alert-actions" style="justify-content: center;">
+                <button type="button" class="btn btn-primary" id="alertOkBtn">Awesome</button>
+            </div>
+        </div>
+    </div>
+    <!-- Payment Summary Modal -->
+    <div id="paymentSummaryModal" class="modal">
+        <div class="modal-content modal-large" style="max-width: 750px; max-height: 90vh; overflow-y: auto; display: flex; flex-direction: column;">
+            <div class="archive-header" style="margin-bottom: 1.5rem; flex-shrink: 0;">
+                <div>
+                    <h3 style="margin-bottom: 0.25rem; font-size: 1.4rem;">💳 Payment Summary</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Review all unpaid tasks before confirming payment clearance</p>
+                </div>
+                <div style="text-align: right;">
+                    <div id="psSummaryDateRange" style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 0.25rem;"></div>
+                    <div id="psSummaryTotal" style="font-size: 1.5rem; font-weight: 700; color: var(--accent-emerald);"></div>
+                </div>
+            </div>
+
+            <!-- Summary Stats Row -->
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem; flex-shrink: 0;">
+                <div style="background: var(--bg-surface); border-radius: 12px; padding: 1rem; text-align: center; border: 1px solid var(--border-color);">
+                    <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">Total Time</div>
+                    <div id="psTotalTime" style="font-size: 1.1rem; font-weight: 600;">—</div>
+                </div>
+                <div style="background: var(--bg-surface); border-radius: 12px; padding: 1rem; text-align: center; border: 1px solid var(--border-color);">
+                    <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">Hourly Rate</div>
+                    <div id="psRate" style="font-size: 1.1rem; font-weight: 600;">—</div>
+                </div>
+                <div style="background: var(--bg-surface); border-radius: 12px; padding: 1rem; text-align: center; border: 1px solid var(--border-color);">
+                    <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">Total Records</div>
+                    <div id="psCount" style="font-size: 1.1rem; font-weight: 600;">—</div>
+                </div>
+            </div>
+
+
+            <div class="modal-actions" style="margin-top: 1.5rem; border-top: 1px solid var(--border-color); padding-top: 1.25rem; flex-shrink: 0;">
+                <button type="button" class="btn btn-secondary" onclick="closePaymentSummary()">Cancel — Go Back</button>
+                <button type="button" class="btn btn-primary" style="background-color: var(--accent-emerald);" onclick="confirmMarkAllAsPaid()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    Confirm — Mark All as Paid
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="app.js"></script>
+</body>
+</html>
